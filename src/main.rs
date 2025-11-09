@@ -116,6 +116,10 @@ fn main() {
     if args.len() == 1 {
         let _ = extract_self("./.luapack");
         let _ = env::set_current_dir("./.luapack");
+        if !Path::new("./.luapack").exists() {
+            println!("No target to run");
+            return;
+        }
     } else {
         if Path::new(&args[1]).is_file(){
             extract(&args[1],"./.luapack");
@@ -130,6 +134,4 @@ fn main() {
     let maincode = fs::read_to_string("main.lua").expect("Unable to read main.lua");
     let chunk = vm.load(maincode);
     let _ = chunk.exec();
-
-    _ = fs::remove_dir_all("...")
 }
